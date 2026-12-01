@@ -19,14 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectTipoCartao = document.getElementById('tipoCartao');
 
     const alerta = document.getElementById('alerta-pagamento');
-
-    // Estado global acessível para outros scripts (ex: pagamento-pagar.js)
     window.GamaFoodPagamento = {
         metodoAtual: 'pix',
         obterDadosDefinidos: () => definirDadosPagamento()
     };
-
-    // 1. Definir método de pagamento e alternar painéis
     function definirMetodoPagamento(metodo) {
         window.GamaFoodPagamento.metodoAtual = metodo;
         sessionStorage.setItem('gamafood_metodo_pagamento', metodo);
@@ -46,8 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
             definirMetodoPagamento(e.target.value);
         });
     });
-
-    // Restaurar método salvo anteriormente na sessão ou aplicar o padrão marcado
     const metodoSalvo = sessionStorage.getItem('gamafood_metodo_pagamento');
     if (metodoSalvo) {
         const radioSalvo = document.querySelector(`input[name="metodoPagamento"][value="${metodoSalvo}"]`);
@@ -61,8 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
             definirMetodoPagamento(radioInicial.value);
         }
     }
-
-    // 2. Copiar código PIX
     if (btnCopiarPix && codigoPix) {
         btnCopiarPix.addEventListener('click', async () => {
             try {
@@ -81,8 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
-    // 3. Definir necessidade de troco (Dinheiro)
     if (checkTroco && campoTroco) {
         checkTroco.addEventListener('change', (e) => {
             campoTroco.classList.toggle('d-none', !e.target.checked);
@@ -93,8 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
-    // 4. Máscaras de formatação do Cartão
     if (inputNumeroCartao) {
         inputNumeroCartao.addEventListener('input', (e) => {
             const numeros = e.target.value.replace(/\D/g, '').substring(0, 16);
@@ -117,8 +105,6 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
         });
     }
-
-    // 5. Retorna o objeto estruturado da forma de pagamento definida
     function definirDadosPagamento() {
         const metodo = window.GamaFoodPagamento.metodoAtual;
 

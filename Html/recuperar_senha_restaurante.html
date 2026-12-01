@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamaFood | Recuperar Senha do Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <header class="login-header">
+            <div class="logo-badge">GF</div>
+            <h1>Gama<span>Food</span></h1>
+            <p id="subtituloPagina">Recuperação de Acesso • Gama - DF</p>
+        </header>
+
+        <!-- Seletor de Contexto (Logado x Não Logado) -->
+        <div class="mode-switch">
+            <button type="button" id="btnModoNaoLogado" class="mode-btn active">Esqueci a Senha</button>
+            <button type="button" id="btnModoLogado" class="mode-btn">Já estou Logado</button>
+        </div>
+
+        <!-- ETAPA 1: Solicitar Código (Para quem NÃO está logado) -->
+        <form id="formSolicitarCodigo" novalidate>
+            <p class="info-text">
+                Informe o e-mail ou CNPJ cadastrado. Enviaremos um código de 6 dígitos para redefinir sua senha.
+            </p>
+
+            <div class="input-group">
+                <label for="identificador">E-mail ou CNPJ do Restaurante</label>
+                <input 
+                    type="text" 
+                    id="identificador" 
+                    placeholder="ex: contato@sabordogama.com.br" 
+                    required
+                >
+                <small class="error-msg" id="erroIdentificador"></small>
+            </div>
+
+            <button type="submit" id="btnEnviarCodigo" class="btn-submit">
+                Enviar Código de Verificação
+            </button>
+        </form>
+
+        <!-- ETAPA 2: Redefinir Senha (Aparece após enviar código OU direto no modo Logado) -->
+        <form id="formRedefinirSenha" class="hidden" novalidate>
+            
+            <!-- Campo exclusivo para quem NÃO está logado (validar o código) -->
+            <div class="input-group" id="grupoCodigo">
+                <label for="codigoVerificacao">Código de 6 dígitos (enviado no e-mail)</label>
+                <input 
+                    type="text" 
+                    id="codigoVerificacao" 
+                    maxlength="6" 
+                    placeholder="000000"
+                >
+                <small class="error-msg" id="erroCodigo"></small>
+            </div>
+
+            <!-- Campo exclusivo para quem JÁ está logado (confirmar senha atual) -->
+            <div class="input-group hidden" id="grupoSenhaAtual">
+                <label for="senhaAtual">Senha Atual</label>
+                <input 
+                    type="password" 
+                    id="senhaAtual" 
+                    placeholder="Digite sua senha atual"
+                >
+                <small class="error-msg" id="erroSenhaAtual"></small>
+            </div>
+
+            <div class="input-group">
+                <label for="novaSenha">Nova Senha</label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="novaSenha" 
+                        placeholder="Mínimo 6 caracteres" 
+                        required
+                    >
+                    <button type="button" class="btn-eye" data-target="novaSenha">👁️</button>
+                </div>
+                <small class="error-msg" id="erroNovaSenha"></small>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmarSenha">Confirmar Nova Senha</label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="confirmarSenha" 
+                        placeholder="Repita a nova senha" 
+                        required
+                    >
+                    <button type="button" class="btn-eye" data-target="confirmarSenha">👁️</button>
+                </div>
+                <small class="error-msg" id="erroConfirmarSenha"></small>
+            </div>
+
+            <button type="submit" id="btnSalvarSenha" class="btn-submit">
+                Salvar Nova Senha
+            </button>
+        </form>
+
+        <div id="feedbackGeral" class="feedback-box"></div>
+
+        <footer class="login-footer">
+            <p><a href="login-restaurante.html">← Voltar para o Login do Restaurante</a></p>
+        </footer>
+    </main>
+
+    <script src="recuperar_senha_restaurante-recuperar.js"></script>
+</body>
+</html>
